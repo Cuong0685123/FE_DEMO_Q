@@ -1,0 +1,234 @@
+:root{
+  --bg:#fafafa; 
+  --muted:#8b8b8b; 
+  --panel:#ffffff; 
+  --border:#e6e6e6; 
+  --accent:#f3f4f6;
+  --sidebar-w:220px; 
+  --unit-col:220px; 
+  --action-col:120px;
+}
+
+*{box-sizing:border-box}
+
+/* Layout & Base Styles */
+.wo-wrapper{
+  font-family: "Inter", "Roboto", Arial, sans-serif; 
+  background:var(--bg); 
+  min-height:100vh; 
+  color:#222
+}
+
+/* Header */
+.wo-topbar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:14px 26px;
+  border-bottom:1px solid var(--border);
+  background:var(--panel)
+}
+
+.wo-title{color:var(--muted);font-size:13px}
+.wo-admin{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  color:var(--muted);
+  font-weight:700
+}
+.wo-avatar{
+  width:36px;
+  height:36px;
+  background:#ddd;
+  border-radius:50%;
+  display:inline-block
+}
+
+/* Main Layout */
+.wo-body{
+  display:flex;
+  padding:22px 28px;
+  gap:20px
+}
+
+/* Sidebar */
+.wo-sidebar{
+  width:var(--sidebar-w);
+  background:var(--panel);
+  padding:18px;
+  border:1px solid var(--border);
+  border-radius:4px
+}
+
+.wo-brand{
+  font-weight:700;
+  margin-bottom:18px;
+  font-size:13px
+}
+
+.wo-nav{
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+  font-size:13px;
+  padding-top:4px
+}
+
+/* Sidebar Navigation Buttons */
+.wo-nav .nav-btn{
+  display:block;
+  width:100%;
+  text-align:left;
+  padding:10px 12px;
+  margin:6px 0;
+  border-radius:8px;
+  border:1px solid transparent;
+  background:transparent;
+  color:#333;
+  font-size:13px;
+  cursor:pointer;
+}
+
+.wo-nav .nav-btn:hover{ 
+  background:rgba(0,0,0,0.02) 
+}
+
+.wo-nav .nav-btn.active{
+  background:var(--accent);
+  border:1px solid var(--border);
+}
+
+.wo-section-label{ 
+  margin-top:10px; 
+  margin-bottom:8px; 
+  font-size:12px; 
+  color:var(--muted) 
+}
+
+/* Main Content Area */
+.wo-main{flex:1}
+
+.wo-controls{
+  display:flex;
+  justify-content:flex-start;
+  align-items:center;
+  padding:6px 0 18px
+}
+
+.wo-controls select{
+  padding:8px 10px;
+  border:1px solid var(--border);
+  border-radius:6px;
+  background:#fff
+}
+
+/* Unit List Header */
+.wo-list-header{
+  display:grid;
+  grid-template-columns:var(--unit-col) 1fr 260px var(--action-col);
+  gap:0;
+  margin-bottom:14px;
+  border:1px solid var(--border);
+  border-radius:8px;
+  background:var(--panel);
+  overflow:hidden;
+}
+
+.wo-list-header .col{
+  padding:14px 18px;
+  font-weight:700;
+  color:#666;
+  display:flex;
+  align-items:center;
+}
+
+/* Unit Cards */
+.wo-units{
+  display:flex;
+  flex-direction:column;
+  gap:12px
+}
+
+.wo-unit-card{
+  display:grid;
+  grid-template-columns:var(--unit-col) 1fr 260px var(--action-col);
+  gap:0;
+  align-items:center;
+  border:1px solid var(--border);
+  background:var(--panel);
+  border-radius:8px;
+  overflow:hidden;
+}
+
+.wo-unit-card > div{
+  padding:14px 18px;
+  display:flex;
+  align-items:center;
+}
+
+.unit-title{
+  font-weight:700;
+  color:#222
+}
+
+.unit-mid, .unit-sentences{
+  min-height:44px;
+  display:flex;
+  align-items:center;
+  gap:8px
+}
+
+.games-group{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center
+}
+
+.game-badge{
+  background:var(--accent);
+  border:1px solid var(--border);
+  padding:6px 10px;
+  border-radius:8px;
+  font-size:12px;
+  cursor:pointer
+}
+
+.game-badge:hover{
+  background:#eef2ff
+}
+
+.no-games{
+  color:var(--muted);
+  font-style:italic;
+  padding-left:6px
+}
+
+.view-detail{
+  background:#fff;
+  border:1px solid var(--border);
+  padding:8px 12px;
+  border-radius:8px;
+  cursor:pointer
+}
+
+.view-detail:hover{
+  background:#f6f7fb
+}
+
+/* Responsive */
+@media (max-width: 980px){
+  .wo-body{
+    flex-direction:column
+  }
+  .wo-sidebar{
+    width:100%
+  }
+  .wo-list-header, .wo-unit-card{
+    grid-template-columns:1fr
+  }
+  .unit-right{
+    justify-content:flex-end
+  }
+}
